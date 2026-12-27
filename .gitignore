@@ -1,0 +1,12 @@
+.env
+node_modules/
+automation/node_modules/
+automation/test-results/
+reports/html/
+reports/artifacts/
+reports/results.json
+reports/junit.xml
+__pycache__/
+*.pyc
+.DS_Store
+.idea/
