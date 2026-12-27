@@ -1,0 +1,84 @@
+{
+  "info": {
+    "name": "Sentinel",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Built from a cURL the user gave (2026-11-24). The token is not stored: the framework logs in itself. userName = the test user (QA_TENANT_A_USER)."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "sentinelBaseUrl",
+      "value": "http://api.test.example.com:9999/Sentinel/v1"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "User",
+      "item": [
+        {
+          "name": "Retrieve user by user name",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, text/plain, */*"
+              },
+              {
+                "key": "X-App-Id",
+                "value": "1"
+              },
+              {
+                "key": "X-Function-Id",
+                "value": "101001"
+              },
+              {
+                "key": "X-Function-Name",
+                "value": "User Profile Registration"
+              },
+              {
+                "key": "X-User-Id",
+                "value": "<value of QA_TENANT_A_USER>"
+              },
+              {
+                "key": "branchId",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{sentinelBaseUrl}}/User/RetrieveByUserName/:userName",
+              "host": [
+                "{{sentinelBaseUrl}}"
+              ],
+              "path": [
+                "User",
+                "RetrieveByUserName",
+                ":userName"
+              ],
+              "variable": [
+                {
+                  "key": "userName",
+                  "value": "<value of QA_TENANT_A_USER>",
+                  "description": "An existing user name"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

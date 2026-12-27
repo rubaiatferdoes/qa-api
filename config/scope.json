@@ -1,0 +1,7 @@
+{
+  "include_tags": [],
+  "exclude_paths": [],
+  "exclude_methods": [],
+  "critical_tags": [],
+  "_help": "include_tags: only these Swagger tags are in scope (empty = all). exclude_paths: path prefixes left out (e.g. /admin). exclude_methods: e.g. [\"DELETE\"]. critical_tags: raise these tags' scenario priority one level. Re-run /qa:configure after a change."
+}

@@ -1,0 +1,168 @@
+{
+  "status": "draft",
+  "generated": "2026-11-24",
+  "note": "allow-draft run — NOT human-approved. Contract is a DRAFT OpenAPI built from Postman (x-qa-source: postman), Q-006.",
+  "scenarios": [
+    {
+      "id": "SC-001",
+      "endpoint": "EP-001",
+      "category": "positive",
+      "description": "Get the QA user's own profile: user A's own user name, valid token, all five required headers (X-App-Id = this service's value)",
+      "technique": "equivalence partitioning (valid class)",
+      "expected": "ASSUMPTION — verify (Q-001): 200, JSON body for the requested user name; not 5xx. Schema check not possible: no response schema documented (Q-001)",
+      "source": "openapi: GET /User/RetrieveByUserName/{userName} responses.200 (marked ASSUMPTION in the draft) — Q-001, Q-006",
+      "priority": "P0",
+      "status": "active"
+    },
+    {
+      "id": "SC-002",
+      "endpoint": "EP-001",
+      "category": "authentication",
+      "description": "Missing, empty, malformed, invalid-signature token, and token in the query string instead of the header (data-driven)",
+      "technique": "equivalence partitioning (one invalid class per row)",
+      "expected": "401, no user data in the body, no stack trace; not 5xx",
+      "source": "openapi: GET /User/RetrieveByUserName/{userName} responses.401; security bearerAuth; auth-security §1, §3 API2/API8",
+      "priority": "P1",
+      "status": "active"
+    },
+    {
+      "id": "SC-003",
+      "endpoint": "EP-001",
+      "category": "negative-validation",
+      "description": "One required header missing at a time: X-App-Id, X-Function-Id, X-Function-Name, X-User-Id, branchId (data-driven)",
+      "technique": "equivalence partitioning (missing required)",
+      "expected": "ASSUMPTION — verify (Q-003): 400; not 5xx, no user data",
+      "source": "openapi: GET /User/RetrieveByUserName/{userName} parameters[in=header].required=true (outcome undocumented) — Q-003",
+      "priority": "P2",
+      "status": "active"
+    },
+    {
+      "id": "SC-004",
+      "endpoint": "EP-001",
+      "category": "negative-validation",
+      "description": "Required header present with a wrong value: X-App-Id = the main API's value instead of this service's; unknown X-Function-Id / X-Function-Name (data-driven)",
+      "technique": "equivalence partitioning (invalid value)",
+      "expected": "ASSUMPTION — verify (Q-003): 400 or 403 (or ignored if headers are not checked); not 5xx",
+      "source": "openapi: GET /User/RetrieveByUserName/{userName} parameters X-App-Id, X-Function-Id, X-Function-Name (outcome undocumented) — Q-003",
+      "priority": "P2",
+      "status": "active"
+    },
+    {
+      "id": "SC-005",
+      "endpoint": "EP-001",
+      "category": "not-found",
+      "description": "User name that does not exist: a generated qa- name, e.g. qa-sc005-<random>",
+      "technique": "equivalence partitioning (unknown id)",
+      "expected": "ASSUMPTION — verify (Q-005): 404 (or 200 with empty body); not 5xx, no other user's data",
+      "source": "none — Q-005",
+      "priority": "P2",
+      "status": "active"
+    },
+    {
+      "id": "SC-006",
+      "endpoint": "EP-001",
+      "category": "negative-validation",
+      "description": "Invalid user name shape: whitespace only (%20), a single dot, encoded slash (%2F), non-ASCII (data-driven)",
+      "technique": "equivalence partitioning (bad format)",
+      "expected": "ASSUMPTION — verify (Q-005): 400 or 404; not 5xx, no user data",
+      "source": "none — Q-005 (no pattern/format documented)",
+      "priority": "P2",
+      "status": "active"
+    },
+    {
+      "id": "SC-007",
+      "endpoint": "EP-001",
+      "category": "security",
+      "description": "Injection and oversized input in userName: SQL (' OR '1'='1 and '; DROP TABLE x; --), script tag, encoded path traversal, template {{7*7}}, very long unicode (over 4,000 chars)",
+      "technique": "attack inputs (auth-security §4), OWASP API4/API8",
+      "expected": "4xx or not-found; never 5xx; input never executed or reflected as markup; error body without stack trace, SQL or file paths; never returns a real user's record",
+      "source": "auth-security §3 API4/API8, §4; CLAUDE.md §3 (exact 4xx — Q-005)",
+      "priority": "P1",
+      "status": "active"
+    },
+    {
+      "id": "SC-008",
+      "endpoint": "EP-001",
+      "category": "authorization",
+      "description": "Object-level access (OWASP API1): user A requests a different, existing user name",
+      "technique": "BOLA probe",
+      "expected": "ASSUMPTION — verify (Q-005): 403 or 404, no other user's data. A 200 with another user's profile is a finding",
+      "source": "none — Q-004, Q-005; auth-security §2",
+      "priority": "P1",
+      "status": "active",
+      "blocked_by": "Q-004 (no approved second user name; tests must not read other people's records) and no user B configured"
+    },
+    {
+      "id": "SC-009",
+      "endpoint": "EP-001",
+      "category": "security",
+      "description": "Excessive data exposure (OWASP API3): user A's own profile response contains no password or secret field (passwordString) and only fields the caller may see",
+      "technique": "response property review",
+      "expected": "ASSUMPTION — verify (Q-002, Q-007): no passwordString field (not even null); internal account/security fields only if approved",
+      "source": "auth-security §3 API3 — Q-002, Q-007",
+      "priority": "P1",
+      "status": "active"
+    },
+    {
+      "id": "SC-010",
+      "endpoint": "EP-001",
+      "category": "authorization",
+      "description": "Header identity tampering: user A's token with X-User-Id (then branchId) set to a value that is not A's — a qa- placeholder, never a real person's id",
+      "technique": "equivalence partitioning (identity mismatch)",
+      "expected": "ASSUMPTION — verify (Q-008): rejected (400/401/403) or ignored (token identity wins); never answers as another identity; not 5xx",
+      "source": "none — Q-008; auth-security §2 (request sets an id it should not)",
+      "priority": "P1",
+      "status": "active"
+    },
+    {
+      "id": "SC-011",
+      "endpoint": "EP-001",
+      "category": "authorization",
+      "description": "Function-level access (OWASP API5): a valid token of a user without the right to this function (X-Function-Id) calls EP-001",
+      "technique": "role/permission probe",
+      "expected": "ASSUMPTION — verify (Q-005): 403; not 5xx, no user data",
+      "source": "none — Q-005; auth-security §2, §3 API5",
+      "priority": "P1",
+      "status": "active",
+      "blocked_by": "no second user/role without this right is configured (only user A exists)"
+    }
+  ],
+  "parked": [
+    {
+      "endpoint": "EP-001",
+      "category": "boundary",
+      "description": "userName min/max length",
+      "reason": "no minLength/maxLength documented; oversized input covered by SC-007. Re-open when Q-001/Q-006 give limits"
+    },
+    {
+      "endpoint": "EP-001",
+      "category": "authentication",
+      "description": "Expired token",
+      "reason": "no documented way to obtain an expired token (auth-security §1)"
+    },
+    {
+      "endpoint": "EP-001",
+      "category": "negative-validation",
+      "description": "Own user name in other case / with leading or trailing spaces",
+      "reason": "matching rules undocumented; P3 edge case — re-open after Q-005"
+    },
+    {
+      "endpoint": "EP-001",
+      "category": "security",
+      "description": "Other HTTP methods (POST/PUT/DELETE) on the path",
+      "reason": "not documented; a write method against a real user's path is a destructive risk needing approval (CLAUDE.md §1)"
+    },
+    {
+      "endpoint": "EP-001",
+      "category": "content-type",
+      "description": "Wrong Content-Type / malformed JSON",
+      "reason": "not applicable — no request body"
+    },
+    {
+      "endpoint": "EP-001",
+      "category": "persistence",
+      "description": "Write then read back",
+      "reason": "not applicable — read-only GET; no data is created"
+    }
+  ]
+}

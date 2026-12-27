@@ -1,0 +1,38 @@
+{
+  "name": "qa-api-automation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "QA-API - Playwright (TypeScript) API automation and read-only database validation for any REST API",
+  "scripts": {
+    "test": "playwright test --project=api --project=db",
+    "test:framework": "playwright test --project=framework",
+    "test:api": "playwright test --project=api",
+    "test:db": "playwright test --project=db",
+    "test:smoke": "playwright test --project=api --grep @smoke",
+    "test:stability": "playwright test --project=api --repeat-each=3",
+    "typecheck": "tsc --noEmit -p .",
+    "lint": "eslint .",
+    "report": "playwright show-report ../reports/html",
+    "db:ping": "tsx framework/db/ping.ts",
+    "db:cleanup:dry-run": "tsx framework/db/cleanup-cli.ts --dry-run",
+    "db:cleanup": "tsx framework/db/cleanup-cli.ts"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^10.6.0",
+    "@playwright/test": "^1.64.1",
+    "@types/node": "^26.6.5",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "dotenv": "^18.0.8",
+    "eslint": "^10.13.0",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.71.2"
+  },
+  "optionalDependencies": {
+    "@types/pg": "^8.23.1",
+    "mysql2": "^3.11.0",
+    "pg": "^8.23.1"
+  }
+}

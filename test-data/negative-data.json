@@ -1,0 +1,119 @@
+[
+  {
+    "id": "DAT-010",
+    "endpoint": "EP-001",
+    "field": "headers.X-App-Id",
+    "value": null,
+    "expected": "400 — ASSUMPTION — verify (Q-003); never 5xx, no user data",
+    "rule": "openapi: EP-001 header X-App-Id required=true (header omitted)",
+    "used_by": ["TC-003"]
+  },
+  {
+    "id": "DAT-011",
+    "endpoint": "EP-001",
+    "field": "headers.X-Function-Id",
+    "value": null,
+    "expected": "400 — ASSUMPTION — verify (Q-003); never 5xx, no user data",
+    "rule": "openapi: EP-001 header X-Function-Id required=true (header omitted)",
+    "used_by": ["TC-003"]
+  },
+  {
+    "id": "DAT-012",
+    "endpoint": "EP-001",
+    "field": "headers.X-Function-Name",
+    "value": null,
+    "expected": "400 — ASSUMPTION — verify (Q-003); never 5xx, no user data",
+    "rule": "openapi: EP-001 header X-Function-Name required=true (header omitted)",
+    "used_by": ["TC-003"]
+  },
+  {
+    "id": "DAT-013",
+    "endpoint": "EP-001",
+    "field": "headers.X-User-Id",
+    "value": null,
+    "expected": "400 — ASSUMPTION — verify (Q-003); never 5xx, no user data",
+    "rule": "openapi: EP-001 header X-User-Id required=true (header omitted)",
+    "used_by": ["TC-003"]
+  },
+  {
+    "id": "DAT-014",
+    "endpoint": "EP-001",
+    "field": "headers.branchId",
+    "value": null,
+    "expected": "400 — ASSUMPTION — verify (Q-003); never 5xx, no user data",
+    "rule": "openapi: EP-001 header branchId required=true (header omitted)",
+    "used_by": ["TC-003"]
+  },
+  {
+    "id": "DAT-015",
+    "endpoint": "EP-001",
+    "field": "headers.X-App-Id",
+    "value": "{env:QA_API_EXTRA_HEADERS:X-App-Id}",
+    "expected": "400 or 403 — ASSUMPTION — verify (Q-003); never 5xx, no user data",
+    "rule": "openapi: EP-001 header X-App-Id example=1, description 'This service uses its own value; QA_API_EXTRA_HEADERS sends a different one' — the main API's value is the wrong one here",
+    "used_by": ["TC-004"]
+  },
+  {
+    "id": "DAT-016",
+    "endpoint": "EP-001",
+    "field": "headers.X-Function-Id",
+    "value": "999999",
+    "expected": "400 or 403 — ASSUMPTION — verify (Q-003); never 5xx, no user data",
+    "rule": "openapi: EP-001 header X-Function-Id example=101001 (no enum documented) — an unknown function id",
+    "used_by": ["TC-004"]
+  },
+  {
+    "id": "DAT-017",
+    "endpoint": "EP-001",
+    "field": "headers.X-Function-Name",
+    "value": "qa-unknown-function",
+    "expected": "400 or 403 — ASSUMPTION — verify (Q-003); never 5xx, no user data",
+    "rule": "openapi: EP-001 header X-Function-Name example=User Profile Registration (no enum documented) — an unknown function name",
+    "used_by": ["TC-004"]
+  },
+  {
+    "id": "DAT-018",
+    "endpoint": "EP-001",
+    "field": "path.userName",
+    "value": "{qa-name}",
+    "expected": "404 — ASSUMPTION — verify (Q-005); never 5xx, no user data",
+    "rule": "openapi: EP-001 path userName type=string (no format documented); a generated qa- name that cannot exist (Q-004)",
+    "used_by": ["TC-005"]
+  },
+  {
+    "id": "DAT-019",
+    "endpoint": "EP-001",
+    "field": "path.userName",
+    "value": " ",
+    "expected": "400 or 404 — ASSUMPTION — verify (Q-005); never 5xx, no user data (sent encoded as %20)",
+    "rule": "openapi: EP-001 path userName type=string, no pattern/minLength documented (Q-005) — whitespace-only name",
+    "used_by": ["TC-006"]
+  },
+  {
+    "id": "DAT-020",
+    "endpoint": "EP-001",
+    "field": "path.userName",
+    "value": ".",
+    "expected": "400 or 404 — ASSUMPTION — verify (Q-005); never 5xx, no user data",
+    "rule": "openapi: EP-001 path userName type=string, no pattern documented (Q-005) — single dot (a dot path segment; see test-data/README.md finding F-2)",
+    "used_by": ["TC-006"]
+  },
+  {
+    "id": "DAT-021",
+    "endpoint": "EP-001",
+    "field": "path.userName",
+    "value": "qa-tc006/x",
+    "expected": "400 or 404 — ASSUMPTION — verify (Q-005); never 5xx, no user data (sent encoded as qa-tc006%2Fx)",
+    "rule": "openapi: EP-001 path userName type=string, no pattern documented (Q-005) — contains a slash",
+    "used_by": ["TC-006"]
+  },
+  {
+    "id": "DAT-022",
+    "endpoint": "EP-001",
+    "field": "path.userName",
+    "value": "qa-tc006-ünïcødé-测试",
+    "expected": "400 or 404 — ASSUMPTION — verify (Q-005); never 5xx, no user data",
+    "rule": "openapi: EP-001 path userName type=string, no pattern/charset documented (Q-005) — non-ASCII letters",
+    "used_by": ["TC-006"]
+  }
+]

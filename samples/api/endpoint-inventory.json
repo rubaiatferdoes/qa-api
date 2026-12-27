@@ -1,0 +1,266 @@
+{
+  "generated": "2026-11-17",
+  "version": "OpenAPI 3.0.3",
+  "source": "orders.openapi.yaml",
+  "base_url_from": "--base-url",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/orders",
+      "operation_id": "listOrders",
+      "summary": "List orders",
+      "tags": [
+        "orders"
+      ],
+      "deprecated_in_spec": false,
+      "auth_required": true,
+      "security_schemes": [
+        "bearerAuth"
+      ],
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        {
+          "name": "status",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "enum": [
+            "NEW",
+            "SHIPPED",
+            "CANCELLED"
+          ]
+        }
+      ],
+      "request_body": null,
+      "responses": [
+        {
+          "status": "200",
+          "description": "The orders",
+          "content_type": "application/json",
+          "schema": "Order[]"
+        },
+        {
+          "status": "400",
+          "description": "Bad query",
+          "content_type": "application/json",
+          "schema": "ErrorResponse"
+        },
+        {
+          "status": "401",
+          "description": "No or bad token",
+          "content_type": null,
+          "schema": null
+        }
+      ],
+      "scenario_hints": [
+        "positive",
+        "negative-validation",
+        "boundary",
+        "authentication"
+      ],
+      "flags": [],
+      "status": "active",
+      "id": "EP-001",
+      "url": "http://localhost:4010/api/orders"
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "operation_id": "createOrder",
+      "summary": "Create an order",
+      "tags": [
+        "orders"
+      ],
+      "deprecated_in_spec": false,
+      "auth_required": true,
+      "security_schemes": [
+        "bearerAuth"
+      ],
+      "parameters": [],
+      "request_body": {
+        "required": true,
+        "content_types": [
+          "application/json"
+        ],
+        "schema": "OrderCreate",
+        "fields": [
+          {
+            "name": "customerName",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          {
+            "name": "quantity",
+            "required": true,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          },
+          {
+            "name": "note",
+            "required": false,
+            "type": "string",
+            "maxLength": 200
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "201",
+          "description": "Created",
+          "content_type": "application/json",
+          "schema": "Order"
+        },
+        {
+          "status": "400",
+          "description": "Validation failed",
+          "content_type": "application/json",
+          "schema": "ErrorResponse"
+        },
+        {
+          "status": "401",
+          "description": "No or bad token",
+          "content_type": null,
+          "schema": null
+        }
+      ],
+      "scenario_hints": [
+        "positive",
+        "negative-validation",
+        "boundary",
+        "authentication",
+        "content-type",
+        "data-persistence"
+      ],
+      "flags": [],
+      "status": "active",
+      "id": "EP-002",
+      "url": "http://localhost:4010/api/orders"
+    },
+    {
+      "method": "GET",
+      "path": "/orders/{id}",
+      "operation_id": "getOrder",
+      "summary": "Get one order",
+      "tags": [
+        "orders"
+      ],
+      "deprecated_in_spec": false,
+      "auth_required": true,
+      "security_schemes": [
+        "bearerAuth"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "minimum": 1
+        }
+      ],
+      "request_body": null,
+      "responses": [
+        {
+          "status": "200",
+          "description": "The order",
+          "content_type": "application/json",
+          "schema": "Order"
+        },
+        {
+          "status": "401",
+          "description": "No or bad token",
+          "content_type": null,
+          "schema": null
+        },
+        {
+          "status": "404",
+          "description": "Not found",
+          "content_type": "application/json",
+          "schema": "ErrorResponse"
+        }
+      ],
+      "scenario_hints": [
+        "positive",
+        "negative-validation",
+        "boundary",
+        "authentication",
+        "authorization",
+        "not-found"
+      ],
+      "flags": [],
+      "status": "active",
+      "id": "EP-003",
+      "url": "http://localhost:4010/api/orders/{id}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/orders/{id}",
+      "operation_id": "deleteOrder",
+      "summary": "Delete an order",
+      "tags": [
+        "orders"
+      ],
+      "deprecated_in_spec": false,
+      "auth_required": true,
+      "security_schemes": [
+        "bearerAuth"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "minimum": 1
+        }
+      ],
+      "request_body": null,
+      "responses": [
+        {
+          "status": "204",
+          "description": "Deleted",
+          "content_type": null,
+          "schema": null
+        },
+        {
+          "status": "401",
+          "description": "No or bad token",
+          "content_type": null,
+          "schema": null
+        },
+        {
+          "status": "404",
+          "description": "Not found",
+          "content_type": "application/json",
+          "schema": "ErrorResponse"
+        }
+      ],
+      "scenario_hints": [
+        "positive",
+        "negative-validation",
+        "boundary",
+        "authentication",
+        "authorization",
+        "not-found",
+        "data-persistence"
+      ],
+      "flags": [],
+      "status": "active",
+      "id": "EP-004",
+      "url": "http://localhost:4010/api/orders/{id}"
+    }
+  ],
+  "dropped_housekeeping": [
+    "GET /health (/health)"
+  ]
+}

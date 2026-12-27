@@ -1,0 +1,182 @@
+{
+  "status": "approved",
+  "generated": "2026-11-17",
+  "scenarios": [
+    {
+      "id": "SC-001",
+      "endpoint": "EP-001",
+      "category": "positive",
+      "description": "List orders with a valid token",
+      "technique": "",
+      "expected": "200, body is an array of Order",
+      "source": "openapi: GET /orders responses.200",
+      "priority": "P1",
+      "status": "active"
+    },
+    {
+      "id": "SC-002",
+      "endpoint": "EP-001",
+      "category": "boundary",
+      "description": "limit at 0, 1, 100, 101",
+      "technique": "",
+      "expected": "200 inside 1-100, 400 outside",
+      "source": "openapi: GET /orders parameters.limit minimum=1 maximum=100",
+      "priority": "P2",
+      "status": "active"
+    },
+    {
+      "id": "SC-003",
+      "endpoint": "EP-001",
+      "category": "authentication",
+      "description": "No, empty or malformed token",
+      "technique": "",
+      "expected": "401",
+      "source": "openapi: GET /orders responses.401",
+      "priority": "P1",
+      "status": "active"
+    },
+    {
+      "id": "SC-004",
+      "endpoint": "EP-002",
+      "category": "positive",
+      "description": "Create an order with the required fields",
+      "technique": "",
+      "expected": "201, body is an Order with status NEW",
+      "source": "openapi: POST /orders responses.201",
+      "priority": "P0",
+      "status": "active"
+    },
+    {
+      "id": "SC-005",
+      "endpoint": "EP-002",
+      "category": "negative-validation",
+      "description": "Missing customerName; quantity as text",
+      "technique": "",
+      "expected": "400 with ErrorResponse",
+      "source": "openapi: OrderCreate.required, quantity.type",
+      "priority": "P2",
+      "status": "active"
+    },
+    {
+      "id": "SC-006",
+      "endpoint": "EP-002",
+      "category": "boundary",
+      "description": "quantity at 0, 1, 99, 100",
+      "technique": "",
+      "expected": "201 inside 1-99, 400 outside",
+      "source": "openapi: OrderCreate.quantity minimum=1 maximum=99",
+      "priority": "P2",
+      "status": "active"
+    },
+    {
+      "id": "SC-007",
+      "endpoint": "EP-002",
+      "category": "boundary",
+      "description": "customerName at 50 and 51 characters",
+      "technique": "",
+      "expected": "201 at 50, 400 at 51",
+      "source": "openapi: OrderCreate.customerName maxLength=50",
+      "priority": "P2",
+      "status": "active"
+    },
+    {
+      "id": "SC-008",
+      "endpoint": "EP-002",
+      "category": "authentication",
+      "description": "No, empty or malformed token",
+      "technique": "",
+      "expected": "401",
+      "source": "openapi: POST /orders responses.401",
+      "priority": "P1",
+      "status": "active"
+    },
+    {
+      "id": "SC-009",
+      "endpoint": "EP-002",
+      "category": "persistence",
+      "description": "Created order reads back the same in a fresh GET",
+      "technique": "",
+      "expected": "GET /orders/{id} returns the sent values",
+      "source": "openapi: GET /orders/{id} responses.200",
+      "priority": "P0",
+      "status": "active"
+    },
+    {
+      "id": "SC-010",
+      "endpoint": "EP-003",
+      "category": "positive",
+      "description": "Get an existing order",
+      "technique": "",
+      "expected": "200, Order",
+      "source": "openapi: GET /orders/{id} responses.200",
+      "priority": "P1",
+      "status": "active"
+    },
+    {
+      "id": "SC-011",
+      "endpoint": "EP-003",
+      "category": "not-found",
+      "description": "Get an order id that does not exist",
+      "technique": "",
+      "expected": "404 with ErrorResponse",
+      "source": "openapi: GET /orders/{id} responses.404",
+      "priority": "P2",
+      "status": "active"
+    },
+    {
+      "id": "SC-012",
+      "endpoint": "EP-003",
+      "category": "authentication",
+      "description": "No, empty or malformed token",
+      "technique": "",
+      "expected": "401",
+      "source": "openapi: GET /orders/{id} responses.401",
+      "priority": "P1",
+      "status": "active"
+    },
+    {
+      "id": "SC-013",
+      "endpoint": "EP-004",
+      "category": "positive",
+      "description": "Delete an order, then it is gone",
+      "technique": "",
+      "expected": "204, then GET answers 404",
+      "source": "openapi: DELETE /orders/{id} responses.204",
+      "priority": "P1",
+      "status": "active"
+    },
+    {
+      "id": "SC-014",
+      "endpoint": "EP-004",
+      "category": "not-found",
+      "description": "Delete an order id that does not exist",
+      "technique": "",
+      "expected": "404",
+      "source": "openapi: DELETE /orders/{id} responses.404",
+      "priority": "P2",
+      "status": "active"
+    },
+    {
+      "id": "SC-015",
+      "endpoint": "EP-004",
+      "category": "authentication",
+      "description": "No, empty or malformed token",
+      "technique": "",
+      "expected": "401",
+      "source": "openapi: DELETE /orders/{id} responses.401",
+      "priority": "P1",
+      "status": "active"
+    },
+    {
+      "id": "SC-016",
+      "endpoint": "EP-003",
+      "category": "authorization",
+      "description": "User B reads user A's order",
+      "technique": "",
+      "expected": "ASSUMPTION — verify (Q-001): 404",
+      "source": "none — Q-001",
+      "priority": "P1",
+      "status": "active"
+    }
+  ]
+}

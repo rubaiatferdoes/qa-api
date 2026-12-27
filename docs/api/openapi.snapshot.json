@@ -1,0 +1,109 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "API (from Postman)",
+    "version": "0.1.0-draft",
+    "description": "> Status: DRAFT — built from Postman collections, NOT from a Swagger. Types are inferred from single examples; required fields, limits, success status and response bodies are not documented. A person must review and approve this file before its expected results count as the contract (CLAUDE.md §2). Last import: 2026-11-24 (sentinel.postman_collection.json)."
+  },
+  "x-qa-source": "postman",
+  "tags": [
+    {
+      "name": "User"
+    }
+  ],
+  "paths": {
+    "/User/RetrieveByUserName/{userName}": {
+      "x-qa-base-url": "TEST_ENV_API_URL_SENTINEL",
+      "get": {
+        "summary": "Retrieve user by user name",
+        "tags": [
+          "User"
+        ],
+        "x-qa-source": "postman",
+        "x-qa-postman-request": "User / Retrieve user by user name",
+        "parameters": [
+          {
+            "name": "userName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ASSUMPTION — type and allowed values not documented"
+          },
+          {
+            "name": "X-App-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "1",
+            "description": "This service uses its own value; .env QA_API_EXTRA_HEADERS sends a different one — the client must override it. ASSUMPTION — verify whether it is checked"
+          },
+          {
+            "name": "X-Function-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "101001",
+            "description": "ASSUMPTION — whether it is required and checked is not documented"
+          },
+          {
+            "name": "X-Function-Name",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "User Profile Registration",
+            "description": "ASSUMPTION — whether it is required and checked is not documented"
+          },
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Sent on every call from .env QA_API_EXTRA_HEADERS"
+          },
+          {
+            "name": "branchId",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Sent on every call from .env QA_API_EXTRA_HEADERS"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "ASSUMPTION — verify: success status and response body are not documented (built from Postman)"
+          },
+          "401": {
+            "description": "Missing or invalid Bearer token"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Token from the login configured in .env (QA_AUTH_TYPE, QA_AUTH_TOKEN_URL)"
+      }
+    }
+  }
+}
