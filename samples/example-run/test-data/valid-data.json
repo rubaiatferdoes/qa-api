@@ -1,0 +1,66 @@
+[
+  {
+    "id": "DAT-002",
+    "endpoint": "EP-001",
+    "field": "limit",
+    "value": 1,
+    "expected": "200 \u2014 minimum",
+    "rule": "openapi: GET /orders limit.minimum=1",
+    "used_by": [
+      "TC-002"
+    ]
+  },
+  {
+    "id": "DAT-003",
+    "endpoint": "EP-001",
+    "field": "limit",
+    "value": 100,
+    "expected": "200 \u2014 maximum",
+    "rule": "openapi: GET /orders limit.maximum=100",
+    "used_by": [
+      "TC-002"
+    ]
+  },
+  {
+    "id": "DAT-008",
+    "endpoint": "EP-002",
+    "field": "body",
+    "value": {
+      "customerName": "{qa-name}",
+      "quantity": 1
+    },
+    "expected": "201 \u2014 quantity minimum",
+    "rule": "openapi: OrderCreate.quantity.minimum=1",
+    "used_by": [
+      "TC-006"
+    ]
+  },
+  {
+    "id": "DAT-009",
+    "endpoint": "EP-002",
+    "field": "body",
+    "value": {
+      "customerName": "{qa-name}",
+      "quantity": 99
+    },
+    "expected": "201 \u2014 quantity maximum",
+    "rule": "openapi: OrderCreate.quantity.maximum=99",
+    "used_by": [
+      "TC-006"
+    ]
+  },
+  {
+    "id": "DAT-011",
+    "endpoint": "EP-002",
+    "field": "body",
+    "value": {
+      "customerName": "{qa-name:50}",
+      "quantity": 1
+    },
+    "expected": "201 \u2014 customerName at maxLength",
+    "rule": "openapi: OrderCreate.customerName.maxLength=50",
+    "used_by": [
+      "TC-006"
+    ]
+  }
+]

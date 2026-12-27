@@ -1,0 +1,26 @@
+[
+  {
+    "id": "DAT-001",
+    "endpoint": "EP-001",
+    "field": "path.userName",
+    "value": "{env:QA_TENANT_A_USER}",
+    "expected": "200 with user A's own profile — ASSUMPTION — verify (Q-001)",
+    "rule": "openapi: EP-001 path userName required=true, type=string; test-cases/user/README.md base request — user A's own name is the only real name tests may use (Q-004)",
+    "used_by": ["TC-001", "TC-002", "TC-003", "TC-004", "TC-009", "TC-010"]
+  },
+  {
+    "id": "DAT-002",
+    "endpoint": "EP-001",
+    "field": "headers",
+    "value": {
+      "X-App-Id": "1",
+      "X-Function-Id": "101001",
+      "X-Function-Name": "User Profile Registration",
+      "X-User-Id": "{env:QA_TENANT_A_USER}",
+      "branchId": "1"
+    },
+    "expected": "base request headers, all accepted (with DAT-001 and a valid token: 200 — ASSUMPTION — verify (Q-001))",
+    "rule": "openapi: EP-001 headers X-App-Id example=1, X-Function-Id example=101001, X-Function-Name example=User Profile Registration, all five required=true; X-User-Id and branchId have no example — values from test-cases/user/README.md base request (Q-003, Q-008)",
+    "used_by": ["TC-001", "TC-002", "TC-003", "TC-004", "TC-005", "TC-006", "TC-007", "TC-009", "TC-010"]
+  }
+]

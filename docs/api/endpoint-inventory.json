@@ -1,0 +1,90 @@
+{
+  "generated": "2026-11-24",
+  "version": "OpenAPI 3.0.3",
+  "source": "openapi.from-postman.json",
+  "base_url_from": "--base-url",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/User/RetrieveByUserName/{userName}",
+      "operation_id": "",
+      "summary": "Retrieve user by user name",
+      "tags": [
+        "User"
+      ],
+      "deprecated_in_spec": false,
+      "auth_required": true,
+      "security_schemes": [
+        "bearerAuth"
+      ],
+      "parameters": [
+        {
+          "name": "userName",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "X-App-Id",
+          "in": "header",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "X-Function-Id",
+          "in": "header",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "X-Function-Name",
+          "in": "header",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "X-User-Id",
+          "in": "header",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "branchId",
+          "in": "header",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "request_body": null,
+      "responses": [
+        {
+          "status": "200",
+          "description": "ASSUMPTION — verify: success status and response body are not documented (built from Postman)",
+          "content_type": null,
+          "schema": null
+        },
+        {
+          "status": "401",
+          "description": "Missing or invalid Bearer token",
+          "content_type": null,
+          "schema": null
+        }
+      ],
+      "scenario_hints": [
+        "positive",
+        "negative-validation",
+        "authentication",
+        "authorization",
+        "not-found"
+      ],
+      "flags": [
+        "2xx without a response schema"
+      ],
+      "status": "active",
+      "id": "EP-001",
+      "base_url_var": "TEST_ENV_API_URL_SENTINEL",
+      "url": "{TEST_ENV_API_URL_SENTINEL}/User/RetrieveByUserName/{userName}"
+    }
+  ],
+  "dropped_housekeeping": []
+}

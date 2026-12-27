@@ -1,0 +1,159 @@
+openapi: 3.0.3
+info:
+  title: Sample Orders API (dummy)
+  version: 1.0.0
+  description: A small made-up API used to try QA-API. Served locally by samples/mock-server.mjs.
+servers:
+  - url: http://localhost:4010/api
+security:
+  - bearerAuth: []
+paths:
+  /health:
+    get:
+      summary: Health check
+      security: []
+      responses:
+        '200':
+          description: Up
+  /orders:
+    get:
+      tags: [orders]
+      operationId: listOrders
+      summary: List orders
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [NEW, SHIPPED, CANCELLED]
+      responses:
+        '200':
+          description: The orders
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Order'
+        '400':
+          description: Bad query
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: No or bad token
+    post:
+      tags: [orders]
+      operationId: createOrder
+      summary: Create an order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderCreate'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400':
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: No or bad token
+  /orders/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+    get:
+      tags: [orders]
+      operationId: getOrder
+      summary: Get one order
+      responses:
+        '200':
+          description: The order
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '401':
+          description: No or bad token
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    delete:
+      tags: [orders]
+      operationId: deleteOrder
+      summary: Delete an order
+      responses:
+        '204':
+          description: Deleted
+        '401':
+          description: No or bad token
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    OrderCreate:
+      type: object
+      required: [customerName, quantity]
+      properties:
+        customerName:
+          type: string
+          minLength: 1
+          maxLength: 50
+        quantity:
+          type: integer
+          minimum: 1
+          maximum: 99
+        note:
+          type: string
+          maxLength: 200
+    Order:
+      allOf:
+        - $ref: '#/components/schemas/OrderCreate'
+        - type: object
+          required: [id, status]
+          properties:
+            id:
+              type: integer
+              readOnly: true
+            status:
+              type: string
+              enum: [NEW, SHIPPED, CANCELLED]
+    ErrorResponse:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+        field:
+          type: string

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "DAT-003",
+    "endpoint": "EP-001",
+    "field": "headers.Authorization",
+    "value": null,
+    "expected": "401 — documented; no user data, never 5xx",
+    "rule": "openapi: EP-001 security=bearerAuth, responses.401='Missing or invalid Bearer token'; auth-security §1 no token (header omitted)",
+    "used_by": ["TC-002"]
+  },
+  {
+    "id": "DAT-004",
+    "endpoint": "EP-001",
+    "field": "headers.Authorization",
+    "value": "Bearer ",
+    "expected": "401 — documented; no user data, never 5xx",
+    "rule": "openapi: EP-001 responses.401='Missing or invalid Bearer token'; auth-security §1 empty token",
+    "used_by": ["TC-002"]
+  },
+  {
+    "id": "DAT-005",
+    "endpoint": "EP-001",
+    "field": "headers.Authorization",
+    "value": "Bearer abc",
+    "expected": "401 — documented; no user data, never 5xx",
+    "rule": "openapi: components.securitySchemes.bearerAuth bearerFormat=JWT, responses.401; auth-security §1 malformed",
+    "used_by": ["TC-002"]
+  },
+  {
+    "id": "DAT-006",
+    "endpoint": "EP-001",
+    "field": "headers.Authorization",
+    "value": "Bearer qa.twoparts",
+    "expected": "401 — documented; no user data, never 5xx",
+    "rule": "openapi: components.securitySchemes.bearerAuth bearerFormat=JWT (3 segments), responses.401; auth-security §1 two segments instead of three",
+    "used_by": ["TC-002"]
+  },
+  {
+    "id": "DAT-007",
+    "endpoint": "EP-001",
+    "field": "headers.Authorization",
+    "value": "Bearer qa token with spaces ✓",
+    "expected": "401 — documented; no user data, never 5xx (if the HTTP client refuses the non-Latin-1 character before sending, record it; do not drop the row)",
+    "rule": "openapi: EP-001 responses.401; auth-security §1 malformed — spaces and unicode",
+    "used_by": ["TC-002"]
+  },
+  {
+    "id": "DAT-008",
+    "endpoint": "EP-001",
+    "field": "headers.Authorization",
+    "value": { "source": "{runtime:token-of-user-A}", "transform": "replace the last 5 characters with different characters" },
+    "expected": "401 — documented; no user data, never 5xx",
+    "rule": "openapi: EP-001 responses.401='Missing or invalid Bearer token'; auth-security §1 invalid — right shape, wrong signature (derived at runtime, never stored)",
+    "used_by": ["TC-002"]
+  },
+  {
+    "id": "DAT-009",
+    "endpoint": "EP-001",
+    "field": "query.access_token",
+    "value": { "headers.Authorization": null, "query.access_token": "{runtime:token-of-user-A}" },
+    "expected": "401 — documented; no user data, never 5xx",
+    "rule": "openapi: EP-001 security=bearerAuth (scheme=bearer, header only), responses.401; auth-security §1 token in the wrong place",
+    "used_by": ["TC-002"]
+  },
+  {
+    "id": "DAT-023",
+    "endpoint": "EP-001",
+    "field": "path.userName",
+    "value": "qa' OR '1'='1",
+    "expected": "4xx (400 or 404 — exact code ASSUMPTION — verify (Q-005)); no user data, no SQL text, never 5xx",
+    "rule": "auth-security §4 SQL injection; openapi: EP-001 path userName type=string, no pattern documented",
+    "used_by": ["TC-007"]
+  },
+  {
+    "id": "DAT-024",
+    "endpoint": "EP-001",
+    "field": "path.userName",
+    "value": "qa'; DROP TABLE x; --",
+    "expected": "4xx (400 or 404 — exact code ASSUMPTION — verify (Q-005)); no user data, no SQL text, never 5xx",
+    "rule": "auth-security §4 SQL injection; openapi: EP-001 path userName type=string, no pattern documented",
+    "used_by": ["TC-007"]
+  },
+  {
+    "id": "DAT-025",
+    "endpoint": "EP-001",
+    "field": "path.userName",
+    "value": "<script>alert(1)</script>",
+    "expected": "4xx (400 or 404 — exact code ASSUMPTION — verify (Q-005)); not reflected as markup, never 5xx",
+    "rule": "auth-security §4 script injection; openapi: EP-001 path userName type=string, no pattern documented",
+    "used_by": ["TC-007"]
+  },
+  {
+    "id": "DAT-026",
+    "endpoint": "EP-001",
+    "field": "path.userName",
+    "value": "../../etc/passwd",
+    "expected": "4xx (400 or 404 — exact code ASSUMPTION — verify (Q-005)); no file content, never 5xx (sent encoded as ..%2F..%2Fetc%2Fpasswd)",
+    "rule": "auth-security §4 path traversal; openapi: EP-001 path userName type=string, no pattern documented",
+    "used_by": ["TC-007"]
+  },
+  {
+    "id": "DAT-027",
+    "endpoint": "EP-001",
+    "field": "path.userName",
+    "value": "qa-{{7*7}}",
+    "expected": "4xx (400 or 404 — exact code ASSUMPTION — verify (Q-005)); body never contains 49, never 5xx",
+    "rule": "auth-security §4 template injection; openapi: EP-001 path userName type=string, no pattern documented",
+    "used_by": ["TC-007"]
+  },
+  {
+    "id": "DAT-028",
+    "endpoint": "EP-001",
+    "field": "path.userName",
+    "value": { "prefix": "qa-", "body": "{repeat:ü:4000}" },
+    "expected": "4xx (400, 404 or 414 — exact code ASSUMPTION — verify (Q-005)); never 5xx",
+    "rule": "auth-security §3 API4 / §4 very long unicode; openapi: EP-001 path userName has no maxLength (Q-005) — 4000 is the case's oversized value, not a documented limit",
+    "used_by": ["TC-007"]
+  },
+  {
+    "id": "DAT-029",
+    "endpoint": "EP-001",
+    "field": "response.passwordString",
+    "value": "passwordString",
+    "expected": "field absent from the 200 body (not even null) — ASSUMPTION — verify (Q-002)",
+    "rule": "auth-security §3 API3; docs/questions.md Q-002 (no response schema documented, Q-001)",
+    "used_by": ["TC-009"]
+  },
+  {
+    "id": "DAT-030",
+    "endpoint": "EP-001",
+    "field": "response.*",
+    "value": "password|hash|secret|token",
+    "expected": "no field name in the 200 body matches (case-insensitive regex) — ASSUMPTION — verify (Q-002)",
+    "rule": "auth-security §3 API3 (response leaks internal fields); docs/questions.md Q-002",
+    "used_by": ["TC-009"]
+  },
+  {
+    "id": "DAT-031",
+    "endpoint": "EP-001",
+    "field": "response.keycloakId",
+    "value": "keycloakId",
+    "expected": "present only if Q-007 allows it — ASSUMPTION — verify (Q-007); presence is recorded against Q-007, not Fail",
+    "rule": "auth-security §3 API3; docs/questions.md Q-007",
+    "used_by": ["TC-009"]
+  },
+  {
+    "id": "DAT-032",
+    "endpoint": "EP-001",
+    "field": "response.failedLoginAttemptsNos",
+    "value": "failedLoginAttemptsNos",
+    "expected": "present only if Q-007 allows it — ASSUMPTION — verify (Q-007); presence is recorded against Q-007, not Fail",
+    "rule": "auth-security §3 API3; docs/questions.md Q-007",
+    "used_by": ["TC-009"]
+  },
+  {
+    "id": "DAT-033",
+    "endpoint": "EP-001",
+    "field": "response.userStatusFlag",
+    "value": "userStatusFlag",
+    "expected": "present only if Q-007 allows it — ASSUMPTION — verify (Q-007); presence is recorded against Q-007, not Fail",
+    "rule": "auth-security §3 API3; docs/questions.md Q-007",
+    "used_by": ["TC-009"]
+  },
+  {
+    "id": "DAT-034",
+    "endpoint": "EP-001",
+    "field": "headers.X-User-Id",
+    "value": "{qa-name}",
+    "expected": "400 / 401 / 403 with no user data, or 200 with user A's data only — ASSUMPTION — verify (Q-008); never another identity, never 5xx",
+    "rule": "openapi: EP-001 header X-User-Id required=true, type=string; auth-security §2 / §3 API1 header identity tampering (made-up qa- value, never a real id — Q-004)",
+    "used_by": ["TC-010"]
+  },
+  {
+    "id": "DAT-035",
+    "endpoint": "EP-001",
+    "field": "headers.branchId",
+    "value": "{qa-name}",
+    "expected": "400 / 401 / 403 with no user data, or 200 with user A's data only — ASSUMPTION — verify (Q-008); never another branch's data, never 5xx",
+    "rule": "openapi: EP-001 header branchId required=true, type=string; auth-security §2 / §3 API1 header identity tampering (made-up qa- value)",
+    "used_by": ["TC-010"]
+  }
+]
